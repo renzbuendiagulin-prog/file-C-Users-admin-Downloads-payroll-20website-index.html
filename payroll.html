@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payroll Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Employee Payroll Calculator</h2>
+    <form>
+        <label>Employee Name:</label>
+        <input type="text" id="empName"><br><br>
+
+        <label>Designation:</label>
+        <select id="designation">
+            <option value="">--Select--</option>
+            <option value="25000">Dean</option>
+            <option value="20000">Program Head</option>
+            <option value="18000">Librarian</option>
+            <option value="15000">Instructor 5</option>
+            <option value="14000">Instructor 4</option>
+            <option value="13000">Instructor 3</option>
+            <option value="12000">Instructor 2</option>
+            <option value="11000">Instructor 1</option>
+        </select><br><br>
+
+        <label>Hours Worked per Day:</label>
+        <input type="number" id="hoursWorked"><br><br>
+
+        <label>Days Present:</label>
+        <input type="number" id="daysPresent"><br><br>
+
+        <button type="button" onclick="generatePayroll()">Generate Payroll</button>
+    </form>
+
+    <p id="errorMsg" style="color:red;font-weight:bold;"></p>
+
+    <table border="1" cellpadding="10">
+        <tr><th>Employee</th><th>Daily Rate</th><th>Hourly Rate</th><th>Gross Pay</th><th>Deductions</th><th>Net Pay</th></tr>
+        <tr>
+            <td id="emp"></td>
+            <td id="daily"></td>
+            <td id="hourly"></td>
+            <td id="gross"></td>
+            <td id="deductions"></td>
+            <td id="net"></td>
+        </tr>
+    </table>
+
+    <script>
+        function generatePayroll() {
+            let name = document.getElementById("empName").value;
+            let rate = document.getElementById("designation").value;
+            let hours = document.getElementById("hoursWorked").value;
+            let days = document.getElementById("daysPresent").value;
+            let error = document.getElementById("errorMsg");
+
+            if (name === "" || rate === "" || hours === "" || days === "") {
+                error.textContent = "⚠️ Please fill in all fields!";
+                return;
+            } else {
+                error.textContent = "";
+            }
+
+            rate = parseFloat(rate);
+            hours = parseFloat(hours);
+            days = parseFloat(days);
+
+            let dailyRate = rate / 22;
+            let hourlyRate = dailyRate / 8;
+            let grossPay = (hourlyRate * hours) * days;
+
+            let sss = grossPay * 0.05;
+            let philHealth = grossPay * 0.025;
+            let pagibig = 300;
+            let tax = grossPay * 0.10;
+            let totalDeductions = sss + philHealth + pagibig + tax;
+            let netPay = grossPay - totalDeductions;
+
+            document.getElementById("emp").textContent = name;
+            document.getElementById("daily").textContent = dailyRate.toFixed(2);
+            document.getElementById("hourly").textContent = hourlyRate.toFixed(2);
+            document.getElementById("gross").textContent = grossPay.toFixed(2);
+            document.getElementById("deductions").textContent = totalDeductions.toFixed(2);
+            document.getElementById("net").textContent = netPay.toFixed(2);
+        }
+    </script>
+</body>
+</html>
